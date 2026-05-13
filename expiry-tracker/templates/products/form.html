@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if mode == "add" %}Add product{% else %}Edit product{% endif %} · Expiry Tracker
+{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="mb-3">
+                <a class="text-decoration-none small" href="{{ url_for('products.list_products') }}">← Back to My products</a>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-4">{% if mode == "add" %}Add product{% else %}Edit product{% endif %}</h1>
+
+                    <form method="post" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required maxlength="255"
+                                   value="{{ form_name }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category_name" class="form-label">Category</label>
+                            <input type="text" class="form-control" id="category_name" name="category_name"
+                                   maxlength="120" value="{{ form_category_name }}"
+                                   placeholder="e.g. Dairy, Medicine (optional)">
+                            <div class="form-text">Leave blank for no category. Typing a new name creates it for your account.</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="expiry_date" class="form-label">Expiry date</label>
+                                <input type="date" class="form-control" id="expiry_date" name="expiry_date" required
+                                       value="{{ form_expiry_date }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="quantity" class="form-label">Quantity</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" min="0" step="1" required
+                                       value="{{ form_quantity }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3"
+                                      placeholder="Optional details">{{ form_notes }}</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            {% if mode == "add" %}Save product{% else %}Update product{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
